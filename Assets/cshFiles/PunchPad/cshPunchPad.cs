@@ -2,30 +2,32 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System.IO;
+
 public class cshPunchPad : MonoBehaviour
 {
+    private cshWall wall;
     public string filePath = "Assets/onset_data.csv"; // 온셋 데이터 파일 경로
     private List<OnsetData> onsetList = new List<OnsetData>(); // 온셋 데이터 리스트
 
-    public Transform[] PadButtons;  // PadButtons 배열
+    public Transform[] PadButtons; // PadButtons 배열
 
     private AudioSource audioSource; // AudioSource 컴포넌트
-    private float startTime;  // 음악 시작 시간
+    private float startTime; // 음악 시작 시간
 
     public Transform Effect;
     public Transform EffectSpawnPoint;
+
+    private bool isMusicStarted = false; // 음악이 시작되었는지 여부
+
     void Start()
     {
         ReadOnsetDataFromFile(); // 온셋 데이터 읽기
-        startTime = Time.time;  // 게임 시작 시점에서 타이머 시작
+        wall = FindObjectOfType<cshWall>();
+        audioSource = GetComponent<AudioSource>();
 
         if (audioSource == null)
         {
-            audioSource = GetComponent<AudioSource>();  // 현재 게임 오브젝트에서 AudioSource 컴포넌트를 찾음
-            if (audioSource == null)  // AudioSource가 없으면 컴포넌트를 추가
-            {
-                audioSource = gameObject.AddComponent<AudioSource>();  // 오브젝트에 AudioSource 추가
-            }
+            audioSource = gameObject.AddComponent<AudioSource>(); // AudioSource가 없으면 추가
         }
 
         // Resources에서 오디오 클립 로드 (Music/boxrhythmfile.wav)
@@ -33,9 +35,7 @@ public class cshPunchPad : MonoBehaviour
 
         if (audioClip != null)
         {
-            // 오디오 클립을 AudioSource에 할당하고 재생
-            audioSource.clip = audioClip;
-            audioSource.Play();
+            audioSource.clip = audioClip; // AudioSource에 클립 할당
         }
         else
         {
@@ -45,7 +45,7 @@ public class cshPunchPad : MonoBehaviour
 
     void Update()
     {
-        if (audioSource.isPlaying)
+        if (isMusicStarted && audioSource.isPlaying)
         {
             for (int i = 0; i < onsetList.Count; i++)
             {
@@ -66,6 +66,24 @@ public class cshPunchPad : MonoBehaviour
             }
         }
     }
+
+    public void MusicStart()
+    {
+        if (audioSource.clip == null)
+        {
+            Debug.LogError("No audio clip loaded! Cannot start music.");
+            return;
+        }
+
+        if (!isMusicStarted)
+        {
+            isMusicStarted = true; // 음악 시작 플래그 설정
+            startTime = Time.time; // 시작 시간 기록
+            audioSource.Play(); // 음악 재생
+            Debug.Log("Music started!");
+        }
+    }
+
     void SpawnEffect(OnsetData onset)
     {
         // 이펙트 생성
@@ -106,12 +124,8 @@ public class cshPunchPad : MonoBehaviour
         OnButton(onset);
     }
 
-
-
     void OnButton(OnsetData onset)
     {
-
-
         int index = onset.buttonIndex; // 미리 선택된 인덱스를 사용
         cshPunchButton ctrlButton = PadButtons[index].GetComponent<cshPunchButton>();
         if (ctrlButton != null)
@@ -123,10 +137,8 @@ public class cshPunchPad : MonoBehaviour
 
     private IEnumerator ResetStatusAfterDelay(cshPunchButton button, float delay)
     {
-        yield return new WaitForSeconds(delay);  // delay 초 만큼 대기
-        button.OnButtonIn();  // 상태를 0으로 되돌림
-
-
+        yield return new WaitForSeconds(delay); // delay 초 만큼 대기
+        button.OnButtonIn(); // 상태를 0으로 되돌림
     }
 
     // CSV 파일에서 온셋 데이터 읽기
@@ -174,5 +186,24 @@ public class cshPunchPad : MonoBehaviour
             this.buttonIndex = buttonIndex;
             this.isTriggered = isTriggered;
         }
+    }
+
+    public void OnSetLocationMode()
+    {
+        gameObject.SetActive(true);
+        wall.gameObject.SetActive(false);
+    }
+
+    public void OnGameMode()
+    {
+        gameObject.SetActive(true);
+        wall.gameObject.SetActive(true);
+        MusicStart();
+    }
+
+    public void OnWaitMode()
+    {
+        gameObject.SetActive(false);
+        wall.gameObject.SetActive(false);
     }
 }
