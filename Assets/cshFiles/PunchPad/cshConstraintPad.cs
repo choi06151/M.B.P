@@ -15,7 +15,7 @@ public class cshConstraintPad : MonoBehaviour
         fixedPosition = transform.position;
         fixedRotation = transform.eulerAngles;
     }
-
+    
     void LateUpdate()
     {
 
@@ -26,4 +26,5 @@ public class cshConstraintPad : MonoBehaviour
         // 모든 회전을 고정
         transform.eulerAngles = fixedRotation;
     }
+    
 }

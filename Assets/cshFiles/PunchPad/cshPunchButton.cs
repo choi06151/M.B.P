@@ -4,10 +4,12 @@ using UnityEngine;
 
 public class cshPunchButton : MonoBehaviour
 {
+    public Transform outeffect;
+    public Transform outeffectspawnpoint;
     public Transform button; // 버튼의 Transform
     public Transform caseTransform; // 버튼 케이스의 Transform (옵션)
-    public float pressHeight = 1f; // 버튼이 나오는 높이
-    public float pressSpeed = 50f; // 버튼이 움직이는 속도
+    public float pressHeight = 4000f; // 버튼이 나오는 높이
+    public float pressSpeed = 5000f; // 버튼이 움직이는 속도
     public float initialPressOffset = -1f; // 초기 버튼의 눌림 오프셋 (음수 값으로 설정)
 
     private Vector3 initialPosition; // 버튼의 초기 위치
@@ -16,6 +18,7 @@ public class cshPunchButton : MonoBehaviour
     public Material defaultMaterial; // 기본 Material
     public Material pressedMaterial; // 버튼이 나와 있는 상태의 Material
     private Renderer buttonRenderer; // 버튼의 Renderer
+    private Transform activeEffect; // 현재 활성화된 이펙트
 
     void Start()
     {
@@ -37,7 +40,7 @@ public class cshPunchButton : MonoBehaviour
         // 기본 Material 설정
         if (buttonRenderer != null && defaultMaterial != null)
         {
-            buttonRenderer.material = defaultMaterial;
+            // buttonRenderer.material = defaultMaterial;
         }
     }
 
@@ -68,11 +71,11 @@ public class cshPunchButton : MonoBehaviour
     public void OnButtonOut()
     {
         isOut = true;
-
+        makeouteffect();
         // 나왔을 때의 Material 적용
         if (buttonRenderer != null && pressedMaterial != null)
         {
-            buttonRenderer.material = pressedMaterial;
+            // buttonRenderer.material = pressedMaterial;
         }
     }
 
@@ -84,7 +87,37 @@ public class cshPunchButton : MonoBehaviour
         // 들어간 상태의 Material로 변경
         if (buttonRenderer != null && defaultMaterial != null)
         {
-            buttonRenderer.material = defaultMaterial;
+            // buttonRenderer.material = defaultMaterial;
+        }
+
+        // 이펙트 제거
+        DestroyActiveEffect();
+    }
+
+    void makeouteffect()
+    {
+        // 기존 이펙트 제거
+        DestroyActiveEffect();
+
+        Vector3 effectPosition = outeffectspawnpoint.transform.position;
+
+        // X축 -90도 회전
+        Quaternion effectRotation = Quaternion.Euler(0f, 0f, 0f);
+
+        // 새로운 이펙트 생성
+        activeEffect = Instantiate(outeffect, effectPosition, effectRotation);
+        activeEffect.localScale *= 0.1f;
+
+        // 이펙트의 부모를 현재 버튼으로 설정하여 독립성 유지
+        activeEffect.SetParent(this.transform);
+    }
+
+    void DestroyActiveEffect()
+    {
+        if (activeEffect != null)
+        {
+            Destroy(activeEffect.gameObject); // 기존 이펙트 제거
+            activeEffect = null; // 참조 초기화
         }
     }
 }
