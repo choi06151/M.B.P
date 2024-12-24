@@ -28,8 +28,8 @@ Transform:
   m_GameObject: {fileID: 3118987161537456758}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.7, y: 3, z: 0.7}
+  m_LocalPosition: {x: 0, y: -7.7, z: -0}
+  m_LocalScale: {x: 0.7, y: 17.08431, z: 0.7}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8513514301450083138}
@@ -41,7 +41,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3118987161537456758}
-  m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!23 &8870863009148499709
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -62,7 +62,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10303, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 9667b2f081553994bb12948f00bb2402, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -107,6 +107,37 @@ CapsuleCollider:
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940697}
+--- !u!1 &3609277623330549788
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5465987022100514228}
+  m_Layer: 0
+  m_Name: effectSpawnpotin
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5465987022100514228
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3609277623330549788}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -0.022, z: -0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2826008159397384590}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7433084400189490026
 GameObject:
   m_ObjectHideFlags: 0
@@ -170,7 +201,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10303, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 6600ba38b93d2de479d99d54f753b729, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -241,12 +272,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7882669900751687126}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0.04142857, y: 0.4042857, z: -0.59000015}
+  m_LocalRotation: {x: -0.7071068, y: 0, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0.04142857, y: 0.4042857, z: -0.604}
   m_LocalScale: {x: 0.14285715, y: 1, z: 0.14285716}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 8513514301450083138}
+  - {fileID: 5465987022100514228}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
 --- !u!114 &8279824922288792082
@@ -261,14 +293,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b858e440ee85cc42b44d3bccdd00599, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  outeffect: {fileID: 4706116037937865665, guid: 52c7d057cba585641bb68312c10d7791, type: 3}
+  outeffectspawnpoint: {fileID: 5465987022100514228}
   button: {fileID: 5922685832779134592}
   caseTransform: {fileID: 8513514301450083138}
-  pressHeight: 0.1
+  pressHeight: 5
   pressSpeed: 5
   initialPressOffset: -1
   isOut: 0
-  defaultMaterial: {fileID: 0}
-  pressedMaterial: {fileID: 0}
+  defaultMaterial: {fileID: 2100000, guid: b8c95ccef57685944a6812da1de5d0bd, type: 2}
+  pressedMaterial: {fileID: 2100000, guid: fea075cff4fdda44aadfa565edffcfe2, type: 2}
 --- !u!136 &7973698920466174678
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -289,6 +323,6 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.5
-  m_Height: 1
+  m_Height: 0.1
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
